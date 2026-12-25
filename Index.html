@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMA SEARCH</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f7fa;color:#172b45}
+header{background:#102039;color:white;padding:22px;text-align:center}
+.logo{font-size:30px;font-weight:bold;color:#70ffda}
+header p{margin-bottom:0}
+.hero{background:linear-gradient(135deg,#102039,#284d68);color:white;text-align:center;padding:65px 15px}
+.hero h1{font-size:34px}
+.hero h1 span{color:#70ffda}
+.hero p{font-size:17px}
+.search{display:flex;max-width:600px;margin:25px auto;gap:8px}
+input{flex:1;min-width:0;padding:15px;border:0;border-radius:8px;font-size:16px}
+button{padding:15px 22px;border:0;border-radius:8px;background:#70ffda;color:#102039;font-weight:bold;cursor:pointer}
+main{max-width:900px;margin:35px auto;padding:15px}
+.intro{background:#e5f8f2;padding:20px;border-radius:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:20px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.card h3{color:#183e59}
+.status{color:#168268;font-size:13px}
+#empty{display:none;text-align:center;padding:20px}
+footer{background:#102039;color:white;text-align:center;padding:25px;margin-top:40px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">EMA SEARCH</div>
+<p>بوابتك للوظائف والفرص</p>
+</header>
+<section class="hero">
+<h1>ابحث عن <span>فرصتك القادمة</span></h1>
+<p>خطوتك الأولى نحو مستقبل مهني أفضل</p>
+<div class="search">
+<input id="q" placeholder="ابحث عن وظيفة أو مجال...">
+<button onclick="search()">بحث</button>
+</div>
+</section>
+<main>
+<div class="intro">
+<h2>أهلًا بك في EMA SEARCH</h2>
+<p>منصة تهدف إلى جمع الوظائف والفرص من مصادرها الموثوقة، مع توضيح تاريخ النشر وحالة كل فرصة.</p>
+</div>
+<h2>أقسام الفرص</h2>
+<div class="cards" id="cards">
+<div class="card">
+<h3>الوظائف الإدارية</h3>
+<p>فرص القطاع الإداري.</p>
+<span class="status">قريبًا</span>
+</div>
+<div class="card">
+<h3>الوظائف التقنية</h3>
+<p>فرص التقنية والحاسب.</p>
+<span class="status">قريبًا</span>
+</div>
+<div class="card">
+<h3>العمل عن بُعد</h3>
+<p>فرص العمل المرن.</p>
+<span class="status">قريبًا</span>
+</div>
+<div class="card">
+<h3>التدريب والتأهيل</h3>
+<p>فرص التدريب وتطوير المهارات.</p>
+<span class="status">قريبًا</span>
+</div>
+</div>
+<p id="empty">لا توجد نتائج مطابقة.</p>
+</main>
+<footer>
+EMA SEARCH © 2026
+<p>نبحث معك عن الفرصة الأفضل</p>
+</footer>
+<script>
+function search(){
+let q=document.getElementById('q').value.trim().toLowerCase();
+let cards=document.querySelectorAll('.card');
+let count=0;
+cards.forEach(c=>{
+let show=!q||c.innerText.toLowerCase().includes(q);
+c.style.display=show?'block':'none';
+if(show)count++;
+});
+document.getElementById('empty').style.display=count?'none':'block';
+}
+document.getElementById('q').addEventListener('keydown',e=>{
+if(e.key==='Enter')search();
+});
+</script>
+</body>
+</html>
